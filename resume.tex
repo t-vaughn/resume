@@ -26,7 +26,7 @@
 \titlespacing*{\section}{0pt}{6pt}{3pt}
 
 \newcommand{\pub}[4]{%
-  \begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{1.45in}@{}}
+  \begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{1.55in}@{}}
     \textbf{#1} & \textit{#2} \\
   \end{tabularx}
   \vspace{-1pt}
@@ -48,7 +48,7 @@
 % -----------------------------------------------------------------------------
 % Header
 % -----------------------------------------------------------------------------
-{\fontsize{23}{25}\selectfont\bfseries Trevor Vaughn}\hfill
+{\fontsize{23}{25}\selectfont\bfseries Ashley (Trevor) Vaughn}\hfill
 {\small Pittsburgh, PA}
 
 \vspace{2pt}
@@ -62,82 +62,74 @@
 480-869-2096
 
 \vspace{2pt}
-\textbf{Research interests:} graph algorithms (especially cuts, flows, and graph decompositions), algebraic algorithms, convex optimization, and combinatorics.
+\textbf{Research interests:} fast graph algorithms (cuts, flows, decompositions, sparsification), spectral graph algorithms, and derandomization.
 
 % -----------------------------------------------------------------------------
 \section{Education}
 % -----------------------------------------------------------------------------
 \begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{1.55in}@{}}
 \textbf{Carnegie Mellon University, School of Computer Science} & Pittsburgh, PA \\
-B.S. in Computer Science, \textbf{expected December 2026} & Aug. 2024 -- Dec. 2026 \\
+B.S. in Computer Science, \textbf{expected Dec. 2026} & Aug. 2024 -- Dec. 2026 \\
 \end{tabularx}
 \vspace{-1pt}
 \textbf{GPA:} 3.95/4.00 \quad
+\textbf{Honors:} Dean's List, High Honors (four completed semesters)
 
 \vspace{1pt}
 \textbf{Selected coursework:}
-Randomized Algorithms (15-756); Parallel and Concurrent Algorithms (15-852); Algebraic and Numerical Algorithms (15-495); Graduate Computational Complexity Theory (15-855); Extremal Combinatorics (21-738); Discrete Mathematics (21-701).
+Graduate Computational Complexity Theory (15-855, current); Randomized Algorithms (15-756); Parallel and Concurrent Algorithms (15-852); Algebraic and Numerical Algorithms (15-495); Algorithm Design and Analysis (15-451); Extremal Combinatorics (21-738); Algebraic Topology (21-752); Category Theory (80-413).
 
 % -----------------------------------------------------------------------------
-\section{Research Papers}
+\section{Preprints}
 % -----------------------------------------------------------------------------
-\pub{\href{https://t-vaughn.github.io/assets/papers/faster_k_cut.pdf}{Faster Minimum $k$-Cut I: Simple and Sparse Weighted Graphs}}
-{Submitted to SODA}
+\pub{\href{https://arxiv.org/abs/2609.27781}{Faster Minimum $k$-Cut I: Simple and Sparse Weighted Graphs}}
+{arXiv:2609.27781}
 {Jason Li and \textbf{Trevor Vaughn}, 2026.}
 {\begin{itemize}
-  \item Gives the first $\widetilde O_k(n^{ck})$ algorithm for Minimum $k$-Cut on simple graphs for an absolute constant $c<1$; in particular $\widetilde O(n^2)$ for $k=3$, $\widetilde O(n^{55/19})$ for $k=4$, and exponent around $(6/7)k$ for large $k$.
-  \item Develops a $k^{O(k^2)}n^{k-2}(m+n)\log^3 n$ weighted algorithm, a near-linear-time edge-unbreakable decomposition / FPT algorithm, and a refined framework for simple graph Minimum $k$-Cut.
+  \item Gives the first $\widetilde O_k(n^{ck})$ algorithm for Minimum $k$-Cut on simple graphs for an absolute constant $c<1$; in particular $\widetilde O(n^2)$ for $k=3$, $\widetilde O(n^{55/19})$ for $k=4$, and exponent $\frac67k-0.132\ldots+O(1/k)$ for large $k$.
+  \item Also gives a randomized $n^{k-2}(m+n)\log^3 n$ algorithm for weighted Minimum $k$-Cut, a near-linear construction of edge-unbreakable decompositions, and a faster cut-size-parameterized routine used in the simple-graph algorithm.
 \end{itemize}}
 
 \vspace{0pt}
-\pub{\href{https://t-vaughn.github.io/assets/papers/optimal_deterministic_min_k_cut.pdf}{Faster Minimum $k$-Cut II: Near-Optimal and Deterministic for Weighted Graphs}}
-{Preprint}
+\pub{\href{https://arxiv.org/abs/2609.27797}{Faster Minimum $k$-Cut II: Improved Randomized and Deterministic Algorithms for Weighted Graphs}}
+{arXiv:2609.27797}
 {\textbf{Trevor Vaughn}, 2026.}
 {\begin{itemize}
-  \item Gives randomized $k^{O(k^2)}n^{k-1}\log^2 n$ and deterministic $k^{O(k^2)}n^{k-1}\log^{O(1)}n$ algorithms for weighted Minimum $k$-Cut, matching the known conditional lower bound in the exponent.
-  \item Obtains $O(n^2\log^2 n)$ randomized and $\widetilde O(n^2)$ deterministic weighted Minimum 3-Cut via tree packing, batched 2-respecting cut optimization, light-cut enumeration, and deterministic near-minimum-cut skeletons.
-\end{itemize}}
-
-\vspace{0pt}
-\pub{\href{https://arxiv.org/abs/2608.16123}{A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution}}
-{Submitted to SOSA}
-{\textbf{Trevor Vaughn}, 2026.}
-{\begin{itemize}
-  \item Computes nonnegative convolution in $O(t\log t)$ expected time, where $t$ is the output support size, matching the best known expected bound with a substantially simpler Las Vegas algorithm.
-  \item Uses a constant-dimensional encoding of indices, linear hashing over finite fields, dense convolution, and identities for the moments of the convolution to identify and recover isolated output terms.
+  \item Gives randomized and deterministic $n^{k-1}\operatorname{polylog} n$ algorithms for weighted Minimum $k$-Cut, improving the weighted exponent on dense graphs from \(k\) to \(k-1\), with the same exponent randomized and deterministic.
+  \item Obtains $O(n^2\log^2 n)$ randomized and $\widetilde O(n^2)$ deterministic weighted Minimum 3-Cut via a balance-based case analysis, tree packing, repair edges, and batched 2-respecting cut optimization.
 \end{itemize}}
 
 \vspace{0pt}
 \pub{\href{https://arxiv.org/abs/2608.13910}{Deterministic Spectral Sparsification in Almost-Linear Time for Dense Graphs}}
-{Preprint}
+{arXiv:2608.13910}
 {Jason Li and \textbf{Trevor Vaughn}, 2026.}
 {\begin{itemize}
-  \item Deterministically constructs a $(1\pm\varepsilon)$ spectral sparsifier with $\widetilde O(n/\varepsilon^2)$ edges in $m^{1+o(1)}+\widetilde O_{\varepsilon}(n^2)$ time.
-  \item Combines deterministic matrix concentration bounds on expanders partitioned into matchings, expander decomposition and regularization, sparse polynomial approximations, and a recursive blocking scheme that decreases the exponent to $2+o(1)$.
+  \item Deterministically constructs a $(1\pm\varepsilon)$ spectral sparsifier with $O(n\varepsilon^{-2}\log^{24+o(1)}n)$ edges in $m^{1+o(1)}+\widetilde O_{\varepsilon}(n^2)$ time.
+  \item Combines deterministic matrix concentration on expanders partitioned into matchings, regularization and expander decomposition, sparse polynomial approximations, and a recursive blocking scheme reducing the dense exponent to $2+o(1)$.
+\end{itemize}}
+
+\vspace{0pt}
+\pub{\href{https://arxiv.org/abs/2608.16123}{A Simple Las Vegas Algorithm for Sparse Nonnegative Convolution}}
+{arXiv:2608.16123}
+{\textbf{Trevor Vaughn}, 2026.}
+{\begin{itemize}
+  \item Computes nonnegative convolution in $O(t\log t)$ expected time, where $t$ is the output support size, matching the best known expected bound with a simpler Las Vegas algorithm.
+  \item Uses a carry-free constant-dimensional representation of indices, linear hashing over finite fields, dense convolution, and moment identities to identify and recover isolated output terms.
 \end{itemize}}
 
 % -----------------------------------------------------------------------------
-\section{Software and Projects}
+\section{Software}
 % -----------------------------------------------------------------------------
 \project{\href{https://github.com/t-vaughn/ashtl}{ashtl --- Algorithms Reference Library}}{Current}
 {\begin{itemize}
-  \item Developing a Rust library of reference implementations of advanced algorithms and data structures.
-  \item Includes various formal-power-series algorithms, flow/cut and matching algorithms, and tree structures (e.g. link-cut trees, virtual trees).
-  \item Also includes range-query data structures and optimization algorithms alongside a broader collection of algebraic and combinatorial methods.
-\end{itemize}}
-
-\vspace{4pt}
-\project{\href{https://github.com/t-vaughn/obsidian}{Obsidian --- Secure Firmware Update System}}{Summer 2023}
-{\begin{itemize}
-  \item Built a secure embedded firmware-update pipeline in C and Python for the MIT Lincoln Laboratory Beaver Works Summer Institute embedded-security program; team won the BWSI design challenge / CTF.
-  \item Implemented a bootloader and update tooling with AES-256 decryption, version / metadata validation, chunked firmware transfer, and rejection of modified firmware images.
+  \item Developing a Rust library of reference implementations of advanced algorithms and data structures for experimentation and reuse.
+  \item Includes flow/cut and matching algorithms, formal-power-series algorithms, dynamic trees, virtual trees, range-query structures, and other algebraic and combinatorial methods.
 \end{itemize}}
 
 % -----------------------------------------------------------------------------
 \section{Technical Skills}
 % -----------------------------------------------------------------------------
 \textbf{Programming:} Rust, C++, C, Python, Lean, Bash \quad
-\textbf{Tools:} Linux, Git, LaTeX \quad
-\textbf{Research:} graph algorithms, randomized algorithms, spectral graph theory, algebraic algorithms, combinatorics
+\textbf{Tools:} Linux, Git, LaTeX
 
 \end{document}
